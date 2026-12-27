@@ -12,7 +12,7 @@ npm run start
 
 The API is at `http://localhost:3001`, health at `/health`, MCP at `/mcp`, and Next UI with `cd apps/web && npm install && npm run dev`.
 
-The web app calls the API through same-origin Next routes. In development, those routes default to `http://localhost:3001`; in production, they require `API_URL`. If `/api/auth/me` returns a 503, set `API_URL` to the API's public HTTPS origin and confirm that `<API_URL>/health` returns a healthy response.
+The web app calls the API through same-origin Next routes. In development, those routes default to `http://localhost:3001`. In production they run the API in-process unless `API_URL` is set.
 
 ## Get a test token
 
@@ -52,25 +52,20 @@ Claude Desktop / Cursor should use Streamable HTTP:
 
 In MCP Inspector, enter `http://localhost:3001/mcp`, transport `Streamable HTTP`, then set `Authorization: Bearer YOUR_TOKEN`.
 
-## Vercel web deployment
+## Vercel deployment
 
-Deploy the frontend as a Vercel project and the API as a separate Render service. In Vercel, set **Root Directory** to `./` (the repository root) and **Framework Preset** to `Next.js`. Keep the root `vercel.json` in the deployed commit. Its build settings are:
+One Vercel project runs both the UI and the API. The API runs inside the Next.js server, so no separate service is needed.
 
-- Install: `npm install`
-- Build: `npm run build --workspace=@twiggy/web`
-- Output: `apps/web/.next`
+1. Import the repository in Vercel. Set **Root Directory** to `./` and **Framework Preset** to `Next.js`. The root `vercel.json` supplies the build settings.
+2. Create a Postgres database (for example Neon, from the Vercel **Storage** tab) and make sure `DATABASE_URL` or `POSTGRES_URL` is set for the project. Without it the app still starts, but accounts, carts and orders are lost whenever a function restarts.
+3. Remove `API_URL` if it was set earlier.
+4. Deploy, then check `https://<your-project>.vercel.app/health`.
 
-If Vercel still reports that it cannot find `public`, check that Root Directory is `./`, the preset is Next.js, and the latest commit containing the root `vercel.json` is selected. Do not set the output directory to `public` for this Next.js app.
+Optional variables: `GEMINI_API_KEY`, `GEMINI_MODEL`, `PGSSL=require`, `PUBLIC_UI_URL` (the origin used in group invite links).
 
-Deploy the API first (the included `render.yaml` describes the Fastify service), then set these Vercel **Production** environment variables to the real deployed origins, without trailing slashes:
+State is stored as one JSON document and requests are processed one at a time, which suits a demo but not heavy traffic. Order tracking updates when the page polls, because serverless functions have no background timer.
 
-```text
-API_URL=https://<your-api-service>.onrender.com
-UI_ORIGIN=https://<your-vercel-project>.vercel.app
-COOKIE_SECURE=true
-```
-
-Set the same values for Preview if preview deployments should use the API. In Render, set `DATABASE_URL` to a PostgreSQL database, `PUBLIC_URL` to the API origin, and `PUBLIC_UI_URL` to the Vercel origin. Add `GEMINI_API_KEY` only if enabling Gemini. After changing environment variables, redeploy both services. The web build can succeed without a live API, but sign-in and commerce requests need `API_URL` to point at the running API.
+To use a separately hosted API instead (`render.yaml`), set `API_URL` to its HTTPS origin.
 
 ## Dataset
 

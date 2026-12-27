@@ -382,7 +382,7 @@ export default function Page() {
     if(!order||["DELIVERED","CANCELLED"].includes(order.state))return;
     let previousState=order.state;
     const source=new EventSource(`/api/orders/${order.id}/events`);
-    source.onmessage=(event)=>{const data=JSON.parse(event.data);setOrder(old=>old?{...old,state:data.state,etaMinutes:data.etaMinutes}:old);if(data.state!==previousState){previousState=data.state;setMessages(old=>[...old,{role:"assistant",text:`Live update: order ${order.id} is now ${data.state.replaceAll("_"," ")}.`,trace:[]}]);}if(data.state==="DELIVERED"){source.close();}};
+    source.onmessage=(event)=>{const data=JSON.parse(event.data);setOrder(old=>old?{...old,state:data.state,etaMinutes:data.etaMinutes}:old);if(data.state!==previousState){previousState=data.state;setMessages(old=>[...old,{role:"assistant",text:`Live update: order ${order.id} is now ${data.state.replaceAll("_"," ")}.`,trace:[]}]);}if(["DELIVERED","CANCELLED"].includes(data.state)){source.close();}};
     return()=>source.close();
   },[order?.id]);
 

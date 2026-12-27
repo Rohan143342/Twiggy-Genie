@@ -4,22 +4,26 @@ import { NextRequest, NextResponse } from "next/server";
 const apiUrl = process.env.API_URL?.trim().replace(/\/+$/, "")
   || (process.env.NODE_ENV === "production" ? null : "http://localhost:3001");
 
-export async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
-  if (!apiUrl) {
-    return NextResponse.json({
-      code: "BACKEND_NOT_CONFIGURED",
-      reason: "The web deployment is missing API_URL. Set it to the public HTTPS origin of the Twiggy API, then redeploy.",
-      safeAlternatives: ["Configure API_URL in the Vercel project environment"]
-    }, { status: 503 });
+export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  // Fastify rejects an empty body that is labelled as JSON (cancel, clear cart, group actions).
+  if (!init.body && init.headers) {
+    const headers = { ...(init.headers as Record<string, string>) };
+    delete headers["content-type"];
+    init = { ...init, headers };
   }
 
   try {
-    return await fetch(`${apiUrl}${path}`, init);
-  } catch {
+    if (apiUrl) return await fetch(`${apiUrl}${path}`, init);
+    const { embeddedFetch } = await import("./_embedded.js");
+    return await embeddedFetch(path, init);
+  } catch (error) {
+    console.error("Twiggy API request failed", error);
     return NextResponse.json({
       code: "BACKEND_UNAVAILABLE",
-      reason: "The Twiggy API could not be reached. Check API_URL and the API service health endpoint.",
-      safeAlternatives: ["Verify API_URL and the API /health endpoint"]
+      reason: apiUrl
+        ? "The Twiggy API could not be reached. Check API_URL and the API service health endpoint."
+        : "The Twiggy API failed to start. Check DATABASE_URL and the function logs.",
+      safeAlternatives: ["Retry"]
     }, { status: 503 });
   }
 }
