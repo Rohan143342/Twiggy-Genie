@@ -50,6 +50,10 @@ Claude Desktop / Cursor should use Streamable HTTP:
 
 In MCP Inspector, enter `http://localhost:3001/mcp`, transport `Streamable HTTP`, then set `Authorization: Bearer YOUR_TOKEN`.
 
+## Vercel web deployment
+
+Import the repository with the **repository root** as the Vercel project root. The root `vercel.json` selects the Next.js framework, builds the `@twiggy/web` workspace, and points Vercel at `apps/web/.next`. Set `API_URL` to the deployed Fastify API origin, `UI_ORIGIN` to the web origin, and `COOKIE_SECURE=true`. The API is deployed separately (the included Render config deploys it).
+
 ## Dataset
 
 Dataset files are in `twiggy_genie_v1/twiggy_genie_v1`. Run the seed validation:
