@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { API_URL, bearerHeaders } from "../../../_lib";
+import { apiFetch, bearerHeaders } from "../../../_lib";
 
 export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
-  const upstream = await fetch(`${API_URL}/api/orders/${encodeURIComponent(id)}/events`, {
+  const upstream = await apiFetch(`/api/orders/${encodeURIComponent(id)}/events`, {
     headers: await bearerHeaders(),
     cache:"no-store"
   });

@@ -56,7 +56,14 @@ export default function Page() {
       const data=await response.json();
       setProfile(data.profile);setUserId(data.id);setAuthed(true);setChecking(false);
       await readCart();await readHistory();
-    }else{setAuthed(false);setChecking(false);}
+    }else{
+      setAuthed(false);
+      if(response.status>=500){
+        const data=await response.json().catch(()=>({reason:"The Twiggy API is unavailable. Check the API_URL deployment setting and API health."}));
+        setError(data.reason||"The Twiggy API is unavailable. Check the API_URL deployment setting and API health.");
+      }
+      setChecking(false);
+    }
   }
   useEffect(()=>{loadProfile();},[]);
   useEffect(()=>{

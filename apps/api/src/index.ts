@@ -99,6 +99,7 @@ function getUser(request: any, reply: any): User | null {
   return user;
 }
 
+app.get("/", async () => ({ service: "twiggy-api", status: "ok", health: "/health", mcp: "/mcp" }));
 app.get("/health", async () => ({ status: "ok", timestamp: new Date().toISOString() }));
 
 app.post("/api/eval/token", {

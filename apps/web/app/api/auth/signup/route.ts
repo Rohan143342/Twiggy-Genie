@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { API_URL, requireSession, sessionCookie } from "../../_lib";
+import { apiFetch, requireSession, sessionCookie } from "../../_lib";
 
 export async function POST(request: NextRequest) {
   const rejected = requireSession(request);
   if (rejected) return rejected;
   const body = await request.json();
-  const response = await fetch(`${API_URL}/api/auth/signup`, {
+  const response = await apiFetch(`/api/auth/signup`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body)

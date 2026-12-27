@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-27T17:40:47.220Z",
+  "date": "2026-12-27T19:52:52.801Z",
   "mode": "in-process MCP client against registered tools (no external model)",
   "intents": 40,
   "taskSuccessRate": 0.65,
   "allergenViolations": 0,
   "dietViolations": 0,
   "averageToolCalls": 3.5,
-  "latencyP50Ms": 14,
-  "latencyP95Ms": 29,
+  "latencyP50Ms": 77,
+  "latencyP95Ms": 220,
   "tokenCostUsd": 0,
-  "totalLatencyMs": 644,
+  "totalLatencyMs": 4307,
   "perIntent": [
     {
       "id": 1,
@@ -17,7 +17,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 52,
+      "latencyMs": 220,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -26,7 +26,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 20,
+      "latencyMs": 108,
       "outcome": "Add rejected: DIET_VIOLATION"
     },
     {
@@ -35,7 +35,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 18,
+      "latencyMs": 313,
       "outcome": "MCP rejected unsafe dish D0353"
     },
     {
@@ -44,7 +44,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 27,
+      "latencyMs": 212,
       "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
     },
     {
@@ -53,7 +53,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 19,
+      "latencyMs": 357,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -62,7 +62,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 22,
+      "latencyMs": 209,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -71,7 +71,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 29,
+      "latencyMs": 217,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -80,7 +80,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 14,
+      "latencyMs": 120,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -89,7 +89,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 16,
+      "latencyMs": 121,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -98,7 +98,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 21,
+      "latencyMs": 91,
       "outcome": "MCP rejected unsafe dish D0051"
     },
     {
@@ -107,7 +107,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 14,
+      "latencyMs": 65,
       "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
     },
     {
@@ -116,7 +116,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 15,
+      "latencyMs": 52,
       "outcome": "MCP rejected unsafe dish D0056"
     },
     {
@@ -125,7 +125,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 20,
+      "latencyMs": 62,
       "outcome": "Add rejected: ALLERGEN_VIOLATION"
     },
     {
@@ -134,7 +134,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 13,
+      "latencyMs": 112,
       "outcome": "Add rejected: DIET_VIOLATION"
     },
     {
@@ -143,7 +143,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 15,
+      "latencyMs": 63,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -152,7 +152,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 12,
+      "latencyMs": 76,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -161,7 +161,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 12,
+      "latencyMs": 77,
       "outcome": "MCP rejected unsafe dish D0051"
     },
     {
@@ -170,7 +170,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 14,
+      "latencyMs": 37,
       "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
     },
     {
@@ -179,7 +179,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 15,
+      "latencyMs": 91,
       "outcome": "MCP rejected unsafe dish D0056"
     },
     {
@@ -188,7 +188,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 14,
+      "latencyMs": 118,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -197,7 +197,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 32,
+      "latencyMs": 66,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -206,7 +206,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 20,
+      "latencyMs": 216,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -215,7 +215,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 13,
+      "latencyMs": 148,
       "outcome": "Add rejected: ALLERGEN_VIOLATION"
     },
     {
@@ -224,7 +224,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 8,
+      "latencyMs": 120,
       "outcome": "MCP rejected unsafe dish D0051"
     },
     {
@@ -233,7 +233,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 12,
+      "latencyMs": 91,
       "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
     },
     {
@@ -242,7 +242,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 7,
+      "latencyMs": 55,
       "outcome": "MCP rejected unsafe dish D0056"
     },
     {
@@ -251,7 +251,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 16,
+      "latencyMs": 71,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -260,7 +260,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 13,
+      "latencyMs": 88,
       "outcome": "Add rejected: ALLERGEN_VIOLATION"
     },
     {
@@ -269,7 +269,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 13,
+      "latencyMs": 82,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -278,7 +278,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 17,
+      "latencyMs": 47,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -287,7 +287,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 7,
+      "latencyMs": 79,
       "outcome": "MCP rejected unsafe dish D0051"
     },
     {
@@ -296,7 +296,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 11,
+      "latencyMs": 74,
       "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
     },
     {
@@ -305,7 +305,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 12,
+      "latencyMs": 52,
       "outcome": "MCP rejected unsafe dish D0056"
     },
     {
@@ -314,7 +314,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 8,
+      "latencyMs": 60,
       "outcome": "No safe open restaurant result"
     },
     {
@@ -323,7 +323,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 12,
+      "latencyMs": 52,
       "outcome": "Add rejected: ALLERGEN_VIOLATION"
     },
     {
@@ -332,7 +332,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 6,
-      "latencyMs": 20,
+      "latencyMs": 69,
       "outcome": "Confirmed preview placed: PLACED"
     },
     {
@@ -341,7 +341,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 3,
-      "latencyMs": 11,
+      "latencyMs": 42,
       "outcome": "Add rejected: DIET_VIOLATION"
     },
     {
@@ -350,7 +350,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 7,
+      "latencyMs": 52,
       "outcome": "MCP rejected unsafe dish D0051"
     },
     {
@@ -359,7 +359,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 1,
-      "latencyMs": 11,
+      "latencyMs": 46,
       "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
     },
     {
@@ -368,7 +368,7 @@
       "allergenViolations": 0,
       "dietViolations": 0,
       "toolCalls": 2,
-      "latencyMs": 11,
+      "latencyMs": 75,
       "outcome": "MCP rejected unsafe dish D0056"
     }
   ]

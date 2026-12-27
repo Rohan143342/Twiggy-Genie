@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { API_URL, bearerHeaders, requireSession } from "../_lib";
+import { apiFetch, bearerHeaders, requireSession } from "../_lib";
 
 export async function POST(request: NextRequest) {
   const rejected = requireSession(request);
   if (rejected) return rejected;
   const body = await request.json();
-  const upstream = await fetch(`${API_URL}/api/agent/chat/stream`, {
+  const upstream = await apiFetch(`/api/agent/chat/stream`, {
     method: "POST",
     headers: await bearerHeaders(),
     body: JSON.stringify(body),

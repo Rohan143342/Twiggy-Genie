@@ -12,6 +12,8 @@ npm run start
 
 The API is at `http://localhost:3001`, health at `/health`, MCP at `/mcp`, and Next UI with `cd apps/web && npm install && npm run dev`.
 
+The web app calls the API through same-origin Next routes. In development, those routes default to `http://localhost:3001`; in production, they require `API_URL`. If `/api/auth/me` returns a 503, set `API_URL` to the API's public HTTPS origin and confirm that `<API_URL>/health` returns a healthy response.
+
 ## Get a test token
 
 ```bash
@@ -52,7 +54,23 @@ In MCP Inspector, enter `http://localhost:3001/mcp`, transport `Streamable HTTP`
 
 ## Vercel web deployment
 
-Import the repository with the **repository root** as the Vercel project root. The root `vercel.json` selects the Next.js framework, builds the `@twiggy/web` workspace, and points Vercel at `apps/web/.next`. Set `API_URL` to the deployed Fastify API origin, `UI_ORIGIN` to the web origin, and `COOKIE_SECURE=true`. The API is deployed separately (the included Render config deploys it).
+Deploy the frontend as a Vercel project and the API as a separate Render service. In Vercel, set **Root Directory** to `./` (the repository root) and **Framework Preset** to `Next.js`. Keep the root `vercel.json` in the deployed commit. Its build settings are:
+
+- Install: `npm install`
+- Build: `npm run build --workspace=@twiggy/web`
+- Output: `apps/web/.next`
+
+If Vercel still reports that it cannot find `public`, check that Root Directory is `./`, the preset is Next.js, and the latest commit containing the root `vercel.json` is selected. Do not set the output directory to `public` for this Next.js app.
+
+Deploy the API first (the included `render.yaml` describes the Fastify service), then set these Vercel **Production** environment variables to the real deployed origins, without trailing slashes:
+
+```text
+API_URL=https://<your-api-service>.onrender.com
+UI_ORIGIN=https://<your-vercel-project>.vercel.app
+COOKIE_SECURE=true
+```
+
+Set the same values for Preview if preview deployments should use the API. In Render, set `DATABASE_URL` to a PostgreSQL database, `PUBLIC_URL` to the API origin, and `PUBLIC_UI_URL` to the Vercel origin. Add `GEMINI_API_KEY` only if enabling Gemini. After changing environment variables, redeploy both services. The web build can succeed without a live API, but sign-in and commerce requests need `API_URL` to point at the running API.
 
 ## Dataset
 
@@ -100,7 +118,7 @@ The report is written to `eval-results/latest.json`. It creates 40 isolated user
 - Allergen violations: 0
 - Diet violations: 0
 - Average tool calls: 3.5
-- Latency p50: 14 ms; p95: 29 ms
+- Latency p50: 77 ms; p95: 220 ms
 - Token cost: $0 (no model calls)
 
 The known failures include chat-only clarification intents and requests where the harness's first menu candidate fails the user's Jain, allergen, or budget policy. These results are not presented as a live-model Genie benchmark.
