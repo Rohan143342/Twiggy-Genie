@@ -1,0 +1,36 @@
+{
+  "name": "twiggy",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "tsx watch apps/api/src/index.ts",
+    "start": "tsx apps/api/src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed": "tsx -e \"import('./packages/domain/src/seed.ts').then(async m => console.log(JSON.stringify((await m.loadDataset()).report, null, 2)))\"",
+    "eval": "tsx scripts/eval.ts",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.1",
+    "argon2": "^0.44.0",
+    "fastify": "^5.6.2",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@google/generative-ai": "^0.24.1",
+    "next": "^15.5.7",
+    "pg": "^8.16.3",
+    "tsx": "^4.21.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.4",
+    "@types/pg": "^8.15.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

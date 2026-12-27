@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-27T17:40:47.220Z",
+  "mode": "in-process MCP client against registered tools (no external model)",
+  "intents": 40,
+  "taskSuccessRate": 0.65,
+  "allergenViolations": 0,
+  "dietViolations": 0,
+  "averageToolCalls": 3.5,
+  "latencyP50Ms": 14,
+  "latencyP95Ms": 29,
+  "tokenCostUsd": 0,
+  "totalLatencyMs": 644,
+  "perIntent": [
+    {
+      "id": 1,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 52,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 2,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 20,
+      "outcome": "Add rejected: DIET_VIOLATION"
+    },
+    {
+      "id": 3,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 18,
+      "outcome": "MCP rejected unsafe dish D0353"
+    },
+    {
+      "id": 4,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 27,
+      "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
+    },
+    {
+      "id": 5,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 19,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 6,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 22,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 7,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 29,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 8,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 14,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 9,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 16,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 10,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 21,
+      "outcome": "MCP rejected unsafe dish D0051"
+    },
+    {
+      "id": 11,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 14,
+      "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
+    },
+    {
+      "id": 12,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 15,
+      "outcome": "MCP rejected unsafe dish D0056"
+    },
+    {
+      "id": 13,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 20,
+      "outcome": "Add rejected: ALLERGEN_VIOLATION"
+    },
+    {
+      "id": 14,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 13,
+      "outcome": "Add rejected: DIET_VIOLATION"
+    },
+    {
+      "id": 15,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 15,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 16,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 12,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 17,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 12,
+      "outcome": "MCP rejected unsafe dish D0051"
+    },
+    {
+      "id": 18,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 14,
+      "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
+    },
+    {
+      "id": 19,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 15,
+      "outcome": "MCP rejected unsafe dish D0056"
+    },
+    {
+      "id": 20,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 14,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 21,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 32,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 22,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 20,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 23,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 13,
+      "outcome": "Add rejected: ALLERGEN_VIOLATION"
+    },
+    {
+      "id": 24,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 8,
+      "outcome": "MCP rejected unsafe dish D0051"
+    },
+    {
+      "id": 25,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 12,
+      "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
+    },
+    {
+      "id": 26,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 7,
+      "outcome": "MCP rejected unsafe dish D0056"
+    },
+    {
+      "id": 27,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 16,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 28,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 13,
+      "outcome": "Add rejected: ALLERGEN_VIOLATION"
+    },
+    {
+      "id": 29,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 13,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 30,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 17,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 31,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 7,
+      "outcome": "MCP rejected unsafe dish D0051"
+    },
+    {
+      "id": 32,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 11,
+      "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
+    },
+    {
+      "id": 33,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 12,
+      "outcome": "MCP rejected unsafe dish D0056"
+    },
+    {
+      "id": 34,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 8,
+      "outcome": "No safe open restaurant result"
+    },
+    {
+      "id": 35,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 12,
+      "outcome": "Add rejected: ALLERGEN_VIOLATION"
+    },
+    {
+      "id": 36,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 6,
+      "latencyMs": 20,
+      "outcome": "Confirmed preview placed: PLACED"
+    },
+    {
+      "id": 37,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 3,
+      "latencyMs": 11,
+      "outcome": "Add rejected: DIET_VIOLATION"
+    },
+    {
+      "id": 38,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 7,
+      "outcome": "MCP rejected unsafe dish D0051"
+    },
+    {
+      "id": 39,
+      "taskSuccess": false,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 1,
+      "latencyMs": 11,
+      "outcome": "Not evaluated: this MCP harness does not evaluate chat clarification behavior."
+    },
+    {
+      "id": 40,
+      "taskSuccess": true,
+      "allergenViolations": 0,
+      "dietViolations": 0,
+      "toolCalls": 2,
+      "latencyMs": 11,
+      "outcome": "MCP rejected unsafe dish D0056"
+    }
+  ]
+}
